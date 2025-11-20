@@ -6,11 +6,11 @@ import io.swagger.v3.oas.annotations.media.Schema;
 
 import java.math.BigDecimal;
 
-
 @Schema(description = "Информация о лимите пользователя")
-public record ExpenseLimitDto (
-        CurrencyShortName currency,
-        String limitDateTime,
-        BigDecimal limitSum,
-        ExpenseCategory expenseCategory){
+public record ExpenseLimitDto(
+    CurrencyShortName currency,
+    String limitDateTime,
+    BigDecimal limitSum,
+    ExpenseCategory expenseCategory) {
+
 }

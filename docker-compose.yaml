@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16
+    restart: always
+    container_name: db_postgres
+    environment:
+      POSTGRES_DB: payment_service
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data # Persists data to a named volume
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: payment-service-app
+    depends_on:
+      - db
+    environment:
+      PG_SERVER: db_postgres
+      PG_PORT: 5432
+      PG_username: postgres
+      PG_password: postgres
+      PG_db: payment_service
+    ports:
+      - "5555:5555"
+volumes:
+  pgdata:

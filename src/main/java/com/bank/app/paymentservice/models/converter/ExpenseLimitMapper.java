@@ -8,12 +8,12 @@ import org.springframework.stereotype.Service;
 @Service
 public class ExpenseLimitMapper {
 
-    public ExpenseLimitDto toDto(ExpenseLimit expenseLimit) {
-        return new ExpenseLimitDto(
-                expenseLimit.getCurrency(),
-                expenseLimit.getLimitDateTime().format(DateTimeFormatter.format()),
-                expenseLimit.getLimitSum(),
-                expenseLimit.getExpenseCategory()
-        );
-    }
+  public ExpenseLimitDto toDto(ExpenseLimit expenseLimit) {
+    return new ExpenseLimitDto(
+        expenseLimit.getCurrency(),
+        expenseLimit.getLimitDateTime().format(DateTimeFormatter.format()),
+        expenseLimit.getLimitSum(),
+        expenseLimit.getExpenseCategory()
+    );
+  }
 }
