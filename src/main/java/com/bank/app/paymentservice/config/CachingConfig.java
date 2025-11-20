@@ -14,18 +14,19 @@ import java.util.concurrent.TimeUnit;
 @Configuration
 @EnableCaching
 public class CachingConfig {
-    @Bean
-    public CacheManager cacheManager() {
-        return new ConcurrentMapCacheManager() {
-            @Override
-            protected Cache createConcurrentMapCache(String name) {
-                return new ConcurrentMapCache(
-                        name,
-                        CacheBuilder.newBuilder()
-                                .expireAfterWrite(1, TimeUnit.DAYS)
-                                .build().asMap(),
-                        false);
-            }
-        };
-    }
+
+  @Bean
+  public CacheManager cacheManager() {
+    return new ConcurrentMapCacheManager() {
+      @Override
+      protected Cache createConcurrentMapCache(String name) {
+        return new ConcurrentMapCache(
+            name,
+            CacheBuilder.newBuilder()
+                .expireAfterWrite(1, TimeUnit.DAYS)
+                .build().asMap(),
+            false);
+      }
+    };
+  }
 }

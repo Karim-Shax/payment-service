@@ -13,48 +13,51 @@ import java.util.Set;
 @Entity
 @Table(name = "account_info")
 public class AccountInfo {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
 
-    @Column(unique = true, nullable = false)
-    private String account;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
 
-    @OneToMany(mappedBy = "accountFrom", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REMOVE}, orphanRemoval = true)
-    private Set<PaymentTransaction> paymentTransactions;
+  @Column(unique = true, nullable = false)
+  private String account;
 
-    @OneToMany(mappedBy = "accountInfo", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REMOVE}, orphanRemoval = true)
-    private Set<ExpenseLimit> limits;
+  @OneToMany(mappedBy = "accountFrom", cascade = {CascadeType.PERSIST, CascadeType.MERGE,
+      CascadeType.REMOVE}, orphanRemoval = true)
+  private Set<PaymentTransaction> paymentTransactions;
 
-    public Long getId() {
-        return id;
-    }
+  @OneToMany(mappedBy = "accountInfo", cascade = {CascadeType.PERSIST, CascadeType.MERGE,
+      CascadeType.REMOVE}, orphanRemoval = true)
+  private Set<ExpenseLimit> limits;
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+  public Long getId() {
+    return id;
+  }
 
-    public Set<ExpenseLimit> getLimits() {
-        return limits;
-    }
+  public void setId(Long id) {
+    this.id = id;
+  }
 
-    public void setLimits(Set<ExpenseLimit> limits) {
-        this.limits = limits;
-    }
+  public Set<ExpenseLimit> getLimits() {
+    return limits;
+  }
 
-    public String getAccount() {
-        return account;
-    }
+  public void setLimits(Set<ExpenseLimit> limits) {
+    this.limits = limits;
+  }
 
-    public void setAccount(String account) {
-        this.account = account;
-    }
+  public String getAccount() {
+    return account;
+  }
 
-    public Set<PaymentTransaction> getPaymentTransactions() {
-        return paymentTransactions;
-    }
+  public void setAccount(String account) {
+    this.account = account;
+  }
 
-    public void setPaymentTransactions(Set<PaymentTransaction> paymentTransactions) {
-        this.paymentTransactions = paymentTransactions;
-    }
+  public Set<PaymentTransaction> getPaymentTransactions() {
+    return paymentTransactions;
+  }
+
+  public void setPaymentTransactions(Set<PaymentTransaction> paymentTransactions) {
+    this.paymentTransactions = paymentTransactions;
+  }
 }

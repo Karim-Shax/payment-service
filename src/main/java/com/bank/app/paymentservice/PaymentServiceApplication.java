@@ -5,12 +5,12 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 import java.util.TimeZone;
 
-
 @SpringBootApplication
 /*@EnableEurekaClient*/
 public class PaymentServiceApplication {
-	public static void main(String[] args) {
-		TimeZone.setDefault(TimeZone.getTimeZone("GMT+6:00"));
-		SpringApplication.run(PaymentServiceApplication.class, args);
-	}
+
+  public static void main(String[] args) {
+    TimeZone.setDefault(TimeZone.getTimeZone("GMT+5:00"));
+    SpringApplication.run(PaymentServiceApplication.class, args);
+  }
 }

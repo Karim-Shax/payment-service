@@ -11,15 +11,15 @@ import java.time.ZonedDateTime;
 @Service
 public class PaymentTransactionMapper {
 
-    public PaymentTransaction toEntity(PaymentTransactionRequestDto paymentTransactionDto, AccountInfo accountInfo) {
-        PaymentTransaction paymentTransaction = new PaymentTransaction();
-        paymentTransaction.setAccountFrom(accountInfo);
-        paymentTransaction.setAccountTo(paymentTransactionDto.accountTo());
-        paymentTransaction.setTransactionSum(paymentTransactionDto.sum());
-        paymentTransaction.setCurrencyShortName(paymentTransactionDto.currencyShortName());
-        paymentTransaction.setDateTime(ZonedDateTime.parse(paymentTransactionDto.dateTime(),
-                DateTimeFormatter.format()));
-        paymentTransaction.setExpenseCategory(paymentTransactionDto.expenseCategory());
-        return paymentTransaction;
-    }
+  public PaymentTransaction toEntity(PaymentTransactionRequestDto paymentTransactionDto, AccountInfo accountInfo) {
+    PaymentTransaction paymentTransaction = new PaymentTransaction();
+    paymentTransaction.setAccountFrom(accountInfo);
+    paymentTransaction.setAccountTo(paymentTransactionDto.accountTo());
+    paymentTransaction.setTransactionSum(paymentTransactionDto.sum());
+    paymentTransaction.setCurrencyShortName(paymentTransactionDto.currencyShortName());
+    paymentTransaction.setDateTime(ZonedDateTime.parse(paymentTransactionDto.dateTime(),
+        DateTimeFormatter.format()));
+    paymentTransaction.setExpenseCategory(paymentTransactionDto.expenseCategory());
+    return paymentTransaction;
+  }
 }
